@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Vulnerability Scanner</title>
+</head>
+<body>
+<h2>Web Application Vulnerability Scanner</h2>
+
+<form method="POST">
+    Target URL: <input type="text" name="url">
+    <button type="submit">Scan</button>
+</form>
+
+<hr>
+
+{% if results %}
+<h3>Scan Results</h3>
+<ul>
+{% for r in results %}
+<li><b>{{ r[0] }}</b> | {{ r[1] }} | Severity: {{ r[2] }} | Evidence: {{ r[3] }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+</body>
+</html>
